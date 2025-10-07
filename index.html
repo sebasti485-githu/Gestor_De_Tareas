@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Gestión de Tareas con Imágenes - Dark Theme</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📋 Gestión de Tareas</h1>
+            <div class="datetime">
+                <div id="current-date"></div>
+                <div id="current-time"></div>
+            </div>
+        </header>
+
+        <div class="task-input-section">
+            <div class="input-container">
+                <input type="text" id="task-input" placeholder="Escribe una nueva tarea..." maxlength="100">
+                <label for="image-input" class="image-btn" title="Agregar imagen">
+                    📷
+                </label>
+                <input type="file" id="image-input" accept="image/*" style="display: none;">
+                <button id="add-task-btn" class="add-btn">
+                    <span>+</span>
+                </button>
+            </div>
+            
+           
+            <div id="image-preview" class="image-preview" style="display: none;"></div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="total-tasks">0</span>
+                <span class="stat-label">Total</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="completed-tasks">0</span>
+                <span class="stat-label">Completadas</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="pending-tasks">0</span>
+                <span class="stat-label">Pendientes</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="tasks-with-images">0</span>
+                <span class="stat-label">Con Imágenes</span>
+            </div>
+        </div>
+
+        <div class="tasks-section">
+            <div class="section-header">
+                <h2>Mis Tareas</h2>
+                <button id="clear-completed" class="clear-btn">Limpiar Completadas</button>
+            </div>
+            
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">Todas</button>
+                <button class="filter-btn" data-filter="pending">Pendientes</button>
+                <button class="filter-btn" data-filter="completed">Completadas</button>
+            </div>
+
+            <ul id="task-list" class="task-list">
+              
+            </ul>
+
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">📝</div>
+                <h3>No hay tareas aún</h3>
+                <p>Agrega tu primera tarea para comenzar</p>
+                <p class="empty-tip">💡 Puedes agregar imágenes a tus tareas usando el botón 📷</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+    <script src="./app.js"></script>
+</body>
+
+</html>
